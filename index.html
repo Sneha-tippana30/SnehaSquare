@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SnehaFlix</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root{
+            --bg-color:#0b0b0b;           
+            --main-color:#e50914;
+            --text-color:#ffffff;
+            --gray-color:#b3b3b3;
+            --card-color:#181818;
+        }
+
+        body{
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* HEADER */
+
+        .header{
+            width: 100%;
+            padding: 1rem 5%;
+            background-color: rgba(0,0,0,0.8);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: fixed;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            color: var(--main-color);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .navbar{
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar a{
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover{
+            color: var(--main-color);
+        }
+
+        .icons{
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .icons i{
+            cursor: pointer;
+        }
+
+        /* HOME */
+
+        .home{
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 5%;
+
+            background-size: cover;
+            background-position: center;
+
+            animation: changeBg 15s infinite;
+        }
+
+        /* BACKGROUND CHANGING */   
+        
+        @keyframes changeBg{
+
+            0%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("hinanna.jpeg");
+
+                background-size: cover;
+                background-position: center;
+            }
+
+            33%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("pushpa.jpeg");
+                 background-size: cover;
+                background-position: center;
+            }
+
+            66%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("https://wallpapers.com/images/featured/arjun-reddy-7uci7zk62d7yx6gk.jpg");
+
+                background-size: cover;
+                background-position: center;
+            }
+
+            88%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("tholiprema.jpeg");
+
+                background-size: cover;
+                background-position: center;
+            }
+            100%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("diya.jpeg");
+                background-size: cover;
+                background-position: center;
+            }
+
+        }
+
+        .home-content{
+            width: 45%;
+        }
+
+        .small-title{
+            color: var(--main-color);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .home-content h1{
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .movie-details{
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray-color);
+        }
+
+        .home-content p{
+            line-height: 1.8rem;
+            color: var(--gray-color);
+            margin-bottom: 2rem;
+        }
+
+        .buttons{
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn{
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .play-btn{
+            background-color: var(--main-color);
+        }
+
+        .info-btn{
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .btn:hover{
+            transform: scale(1.05);
+        }
+
+        /* MOVIES */
+
+        .movies{
+            padding: 3rem 5%;
+        }
+
+        .heading{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .movies-container{
+            display: flex;
+            justify-content: space-between;
+            border-radius: 1rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .movie-card{
+            width: 220px;
+            background-color: var(--card-color);
+            gap:3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .movie-card:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        .movie-card img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info{
+            padding: 1rem;
+        }
+
+        .movie-info h3{
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-info p{
+            color: var(--gray-color);
+        }
+        .footer{
+    background-color: #111;
+    text-align: center;
+    padding: 3rem 5%;
+    margin-top: 3rem;
+}
+
+.footer h2{
+    color: var(--main-color);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.footer p{
+    color: var(--gray-color);
+    margin-bottom: 1rem;
+}
+
+.footer-icons{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-icons a{
+    color: white;
+    font-size: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.footer-icons a:hover{
+    color: var(--main-color);
+}
+
+.footer-icons i{
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-icons i:hover{
+    color: var(--main-color);
+}
+
+.copyright{
+    font-size: 0.9rem;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="#" class="logo">SNEHASQUARE</a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="series.html">Series</a>
+            <a href="mylist.html">My List</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-bell"></i>
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+    </header>
+
+    <!-- HOME -->
+
+    <section class="home">
+
+        <div class="home-content">
+
+            <h3 class="small-title">S SERIES</h3>
+
+            <h1>Snehasphere</h1> 
+
+            <div class="movie-details">
+                <span>98% Match</span>
+                <span>2026</span>
+                <span>2 Seasons</span>
+                <span>HD</span>
+            </div>
+
+            <p>
+               Belongs to the Subcontient of Cinema,Series.Experience the world of Fantasy,Romance,ROM-COM. 
+            </p>
+
+            <div class="buttons">
+
+                <a href="https://www.youtube.com/watch?v=gmSWCO3-TiU" class="btn play-btn">
+                    <i class="fa-solid fa-play"></i>
+                    Play
+                </a>
+
+                <a href="" class="btn info-btn">
+                    <i class="fa-solid fa-circle-info"></i>
+                    More Info
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRENDING -->
+
+    <section class="movies">
+
+        <h1 class="heading">Trending Now</h1>
+
+        <div class="movies-container">
+
+            <div class="movie-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTnqgizJXhi_ALfjQORUZP6yA3BRqdB8XLeA&s">
+                <div class="movie-info">
+                    <h3>F1</h3>
+                    <p>Racing</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/3/7/1/7/8/3/371783-nenu-local-0-230-0-345-crop.jpg?v=110d9a76a1">
+                <div class="movie-info">
+                    <h3>Nenu-local</h3>
+                    <p>love</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/ff/Court_-_State_Vs_A_Nobody.jpg/250px-Court_-_State_Vs_A_Nobody.jpg">
+                <div class="movie-info">
+                    <h3>Court</h3>
+                    <p>love and Drama </p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzFiNTVkZjYtM2I3Yi00MGNjLWEyYTAtMGViNGExZmMzMGMzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg">
+                <div class="movie-info">
+                    <h3>Durandhar</h3>
+                    <p>Action/Drama</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- POPULAR -->
+
+    <section class="movies">
+
+        <h1 class="heading">Popular Movies</h1>
+
+        <div class="movies-container">
+
+            <div class="movie-card">
+                <img src="https://media5.bollywoodhungama.in/wp-content/uploads/2026/05/Obsession12-306x393.jpg">
+                <div class="movie-info">
+                    <h3>Obsession</h3>
+                    <p>Sci-Fi</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/2/28/Ala_Vaikunthapurramuloo.jpeg">
+                <div class="movie-info">
+                    <h3>Alavaikuntapuram</h3>
+                    <p> Action</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/original/cDWW5l4NTWtQi9McwevrY3knsTd.jpg">
+                <div class="movie-info">
+                    <h3>12th Fail</h3>
+                    <p>Drama</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://www.bollywoodhungama.com/wp-content/uploads/2022/09/Sita-Ramam-9.jpg">
+                <div class="movie-info">
+                    <h3>Sitaramam</h3>
+                    <p>Love Story</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TOP PICKS -->
+
+    <section class="movies">
+
+        <h1 class="heading">Top Picks For You</h1>
+
+        <div class="movies-container">
+
+            <div class="movie-card">
+                <img src="https://i.redd.it/best-common-titanic-poster-v0-xmo54e90qrva1.jpg?width=2000&format=pjpg&auto=webp&s=4543ba26e29fe97482fb5e98369246f1f5a16eee">
+                <div class="movie-info">
+                    <h3>Titanic</h3>
+                    <p>Love/Romcom </p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BMmFjYzdhZjktN2E1ZS00NzY5LWE1NTUtY2U4YTQ1NzdhOGVmXkEyXkFqcGc@._V1_.jpg">
+                <div class="movie-info">
+                    <h3>Animal</h3>
+                    <p> Action</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p18058864_p_v8_ab.jpg">
+                <div class="movie-info">
+                    <h3>Gangu bhai</h3>
+                    <p>Drama</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/I/81I3IkJItkL._AC_UF1000,1000_QL80_.jpg">
+                <div class="movie-info">
+                    <h3>Sakhi</h3>
+                    <p>Romcom</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    
+    <footer class="footer">
+
+    <h2>SNEHASQUARE</h2>
+
+    <p>Unlimited Movies, Series & Entertainment</p>
+
+    <div class="footer-icons">
+         <a href="" target="_blank">
+        <i class="fa-brands fa-instagram"> </i>
+        </a>                                     <!--instagram linked in icon -->
+          <a href="https://www.linkedin.com/in/akuthota-ram-prasad-fullstackdeveloper?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"></a>
+        <i class="fa-brands fa-youtube" ></i>
+    </a>                                        <!--linkedin linked in icon -->
+        <a href="https://share.google/cxGG1KDTC9AXzvbq7" target="_blank"></a>
+        <i class="fa-brands fa-twitter" ></i>
+</a>                                            <!--twitter linked in icon -->
+    </div>
+
+    <p class="copyright">
+        © 2026 SnehaSquare. All Rights Reserved to tippanasneha@gmail.com
+    </p>
+
+</footer>
+
+</body>
+</html>

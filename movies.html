@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        :root{
+            --bg-color:#0b0b0b;
+            --card-color:#1a1a1a;
+            --main-color:#e50914;
+            --text-color:#ffffff;
+            --gray-color:#b3b3b3;
+        }
+
+        body{
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        .header{
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: black;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo{
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--main-color);
+        }
+
+        .navbar{
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar a{
+            color: white;
+            
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover{
+            color: var(--main-color);
+        }
+ <!--movies-->
+         .movies{
+            width: 100%;
+            min-height: 80vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+        .movies-content{
+            width: 100%;
+            min-height: 70vh;
+            background-size: cover;
+            background-position:center ;
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+             
+             padding-left:50px;
+             background:
+                linear-gradient(rgba(16, 15, 15, 0.6),
+                rgba(14, 12, 12, 0.8)), url("moviepic.jpeg");
+                
+
+        }
+
+        .movies-content h1{
+            
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        .movies-content p{
+            color: var(--gray-color);
+
+            line-height: 1.8rem;
+            margin-top: 0rem;
+        }
+        .movies{
+            padding: 3rem 5%;
+        }
+
+        .heading{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+<!--popular-->
+       .Popular{
+        padding:3rem 5% ;
+       }
+       .heading{
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            padding: 3rem 1%;
+       }
+
+        .Popular-container{
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .p-card{
+            width: 220px;
+            background-color: var(--card-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+        .p-card:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        .p-card img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info{
+            padding: 1rem;
+        }
+
+        .movie-info h3{
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-info p{
+            color: var(--gray-color);
+        }
+ <!--new-releases-->
+        .New{
+            padding: 3rem 5%;
+        }
+
+        .heading{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .new-container{
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .n-card{
+            width: 220px;
+            background-color: var(--card-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .n-card:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        .n-card img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info{
+            padding: 1rem;
+        }
+
+        .movie-info h3{
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-info p{
+            color: var(--gray-color);
+        }
+        .heart{
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+         
+        }
+<!--classic-fav-->
+        .classic{
+            padding: 3rem 5%;
+        }
+
+        .heading{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .classic-container{
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .c-card{
+            width: 220px;
+            background-color: var(--card-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .c-card:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        .c-card img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info{
+            padding: 1rem;
+        }
+
+        .movie-info h3{
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-info p{
+            color: var(--gray-color);
+        }
+
+    </style>
+
+</head>
+    <body>
+    <header class="header">
+
+        <a href="" class="logo">SnehaSquare</a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="series.html">Series</a>
+            <a href="mylist.html">My List</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+    <section class="movies">
+
+        <div class="movies-content">
+
+            <h1>MOVIES</h1>
+            
+            <p>
+                From blockbusters to hidden gems,explore<br>
+                 thousands of movies to watch anytime.
+            </p>
+
+        </div>
+
+    </section>
+    <section class="Popular">
+
+        <h1 class="heading">Popular on streamflex</h1>
+
+        <div class="Popular-container">
+
+            <div class="p-card">
+                <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/hi-nanna-et00364503-1701678655.jpg">
+                <div class="movie-info">
+                    <h3>Hi Nanna</h3>
+                    <p>2024  <span>&starf; 9.5</span></p>
+                </div>
+            </div>
+
+            <div class="p-card">
+                <img src="https://resizing.flixster.com/VW0jTwh8ImapoKbTDdXTAowKOQA=/fit-in/705x460/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p14472997_p_v10_aa.jpg">
+                <div class="movie-info">
+                    <h3>Arjun Reddy</h3>
+                     <p>2020  <span>&starf; 9.6</span> </p>
+                     
+                    
+                </div>
+            </div>
+
+            <div class="p-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzE3OTlkZmUtZjA3Yi00OThhLWI2MWYtNzY0ODQ3YmNjNzg0XkEyXkFqcGc@._V1_.jpg">
+                <div class="movie-info">
+                    <h3>Mirchi</h3>
+                    <p>2018  <span>&starf; 9.8</span> </p>
+                    
+                </div>
+            </div>
+
+            <div class="p-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/9/2/3/4/6/492346-dear-comrade-0-230-0-345-crop.jpg?v=90e7bcb4f9">
+                <div class="movie-info">
+                    <h3>Dear Comrade</h3>
+                    <p>2024  <span>&starf; 9.0</span> </p>
+                    
+                </div>
+            
+            </div>
+            <div class="p-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BZjNhMmI4NzUtMjUyOC00OGU5LThhNDAtZGMwMTIwMjc1OTRkXkEyXkFqcGc@._V1_.jpg">
+                <div class="movie-info">
+                    <h3>Majili</h3>
+                    <p>2022  <span>&starf; 9.3</span> </p>
+                    
+                </div>
+            
+            </div>
+            <div class="p-card">
+                <img src="https://images.fandango.com/ImageRenderer/0/0/redesign/static/img/default_poster.png/0/images/masterrepository/fandango/215952/PadiPadiPosterArt.jpg">
+                <div class="movie-info">
+                    <h3>Padi Padi Leche Manasu</h3>
+                    <p>2023  <span>&starf; 9.2</span> </p>
+                
+                </div>
+            
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section class="New">
+
+        <h1 class="heading">New releases</h1>
+
+        <div class="new-container">
+
+            <div class="n-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSreG3KchoGZJGFw7kqBw-J3teosOqRoB-LOw&s">
+                <div class="movie-info">
+                    <h3>Peddi</h3>
+                    <p>2026  <span>&starf; 8.9</span> </p>
+                
+                </div>
+            </div>
+
+            <div class="n-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BYzc1NWUwMDgtNGZlMS00ZmYzLWIzMzktNmMxMmY1MTUzNWExXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg">
+                <div class="movie-info">
+                    <h3>Obsession</h3>
+                    <p>2026  <span>&starf; 9.8</span> </p>
+                    
+
+                </div>
+            </div>
+
+            <div class="n-card">
+                <img src="https://img.studioflicks.com/wp-content/uploads/2025/05/11194832/Dude-Movie-HD-Second-Look-Poster.jpeg">
+                <div class="movie-info">
+                    <h3>Dude</h3>
+                    <p>2025  <span>&starf; 8.9</span> </p>
+                    
+                </div>
+            </div>
+
+            <div class="n-card">
+                <img src="https://pbs.twimg.com/media/DYvW_CxV4AAl6hU.jpg">
+                <div class="movie-info">
+                    <h3>Rangasthalam</h3>
+                    <p>2026  <span>&starf; 9.1</span> </p>
+                    
+                </div>
+            </div>
+            <div class="n-card">
+                <img src="https://img.rgstatic.com/content/movie/25cb0a71-e80d-48d5-85d3-fedc84e13cc7/poster-342.jpg">
+                <div class="movie-info">
+                    <h3>Magadheera</h3>
+                    <p>2025  <span>&starf; 8.9</span> </p>
+                    
+                </div>
+            </div>
+            <div class="n-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BZTFkODNhMmMtNjg2OS00ZTY5LWJmNjItOTI1NTE2YjQ1ZWMyXkEyXkFqcGc@._V1_.jpg">
+                <div class="movie-info">
+                    <h3>Most Eligible Bachelor</h3>
+                    <p>2025  <span>&starf; 8.6</span> </p>
+                    
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="classic">
+
+        <h1 class="heading">classic favourites</h1>
+
+        <div class="classic-container">
+
+            <div class="c-card">
+                <img src="https://i.pinimg.com/736x/1c/12/c5/1c12c51f48881fe75c5af997c3658016.jpg">
+                <div class="movie-info">
+                    <h3>Titanic</h3>
+                    <p>2024  <span>&starf; 9.7</span> </p>
+                    
+                </div>
+            </div>
+
+            <div class="c-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMGS0jsUjkJ9HijEE1ZRPM8hCAGJeSFA0Lzg&s">
+                <div class="movie-info">
+                    <h3>Jersey</h3>
+                    <p>2024  <span>&starf; 8.9</span> </p>
+                    
+                    
+                </div>
+            </div>
+
+            <div class="c-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BOWY5MDFiYzEtMWE5Ny00OTA1LWFkNmEtZTBkMmE1ZWE0N2MyXkEyXkFqcGc@._V1_.jpg">
+                <div class="movie-info">
+                    <h3>Hello</h3>
+                    <p>2024  <span>&starf; 8.5</span> </p>
+                    
+                </div>
+            </div>
+
+            <div class="c-card">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/Ninnu-Kori_Poster-bae1fd20-477e-11f1-9e72-b3859bd2479f.jpg?im=Resize,width=400">
+                <div class="movie-info">
+                    <h3>Ninnu kori</h3>
+                    <p>2024  <span>&starf; 9.1</span> </p>
+                    
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    </body>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - SnehaSquare</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root{
+            --bg-color:#0b0b0b;
+            --main-color:#e50914;
+            --text-color:#ffffff;
+            --gray-color:#b3b3b3;
+            --card-color:#181818;
+        }
+
+        body{
+            background-color: var(--bg-color);
+            color: var(--text-color);
+
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width: 230px;
+            height: 100vh;
+            background-color: black;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            padding: 2rem;
+        }
+
+        .logo{
+            color: var(--main-color);
+            font-size: 20px;
+            font-weight: 800;
+
+            margin-bottom: 4rem;
+
+            display: block;
+        }
+
+        .navbar{
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .navbar a{
+            color: white;
+            font-size: 1.1rem;
+
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover{
+            color: var(--main-color);
+            padding-left: 10px;
+        }
+
+        /* MAIN */
+
+        .main{
+            margin-left: 230px;
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 3rem;
+        }
+
+        /* CONTACT BOX */
+
+        .contact-box{
+            width: 900px;
+
+            background-color: var(--card-color);
+
+            border-radius: 15px;
+
+            display: flex;
+            overflow: hidden;
+
+            box-shadow: 0 0 25px rgba(229,9,20,0.3);
+        }
+
+        /* LEFT SIDE */
+
+        .contact-left{
+            width: 45%;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.6),
+            rgba(0,0,0,0.8)),
+            url("https://wallpapercave.com/wp/wp8318175.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            padding: 3rem 2rem;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-left h1{
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-left p{
+            color: var(--gray-color);
+            line-height: 1.8rem;
+        }
+
+        /* RIGHT SIDE */
+
+        .contact-right{
+            width: 55%;
+            padding: 3rem;
+        }
+
+        .contact-right h2{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-box{
+            margin-bottom: 1.5rem;
+        }
+
+        .input-box input,
+        .input-box textarea{
+
+            width: 100%;
+
+            padding: 1rem;
+
+            background-color: #111;
+
+            border: 2px solid transparent;
+
+            outline: none;
+
+            color: white;
+
+            border-radius: 8px;
+
+            transition: 0.3s ease;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus{
+            border-color: var(--main-color);
+        }
+
+        .input-box textarea{
+            height: 150px;
+            resize: none;
+        }
+
+        .btn{
+            display: inline-block;
+
+            padding: 0.9rem 2rem;
+
+            background-color: var(--main-color);
+
+            color: white;
+
+            border-radius: 8px;
+
+            transition: 0.3s ease;
+        }
+
+        .btn:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        /* OWNER */
+
+        .owner{
+            margin-top: 2rem;
+
+            color: var(--gray-color);
+
+            font-size: 0.95rem;
+        }
+
+        .owner span{
+            color: var(--main-color);
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <a href="#" class="logo">SNEHASQUARE</a>
+
+        <nav class="navbar">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="movies.html">
+                <i class="fa-solid fa-film"></i>
+                Movies
+            </a>
+
+            <a href="series.html">
+                <i class="fa-solid fa-tv"></i>
+                Series
+            </a>
+
+            <a href="mylist.html">
+                <i class="fa-solid fa-bookmark"></i>
+                My List
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="contact-box">
+
+            <!-- LEFT -->
+
+            <div class="contact-left">
+
+                <h1>Get In Touch</h1>
+
+                <p>
+                    Stream your favorite entertainment with CineSquare.
+                    Contact us for movie suggestions, collaborations
+                    and streaming support.
+                </p>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="contact-right">
+
+                <h2>Contact Us</h2>
+
+                <form>
+
+                    <div class="input-box">
+                        <input type="text" placeholder="Enter Your Name">
+                    </div>
+
+                    <div class="input-box">
+                        <input type="email" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="input-box">
+                        <textarea placeholder="Enter Your Message"></textarea>
+                    </div>
+
+                    <a href="" class="btn">
+                        Send Message
+                    </a>
+
+                </form>
+
+                <p class="owner">
+                    Designed & Managed by <span>Sneha</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

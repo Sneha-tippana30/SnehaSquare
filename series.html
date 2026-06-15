@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Series - SnehaSquare</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root{
+            --bg-color:#0b0b0b;
+            --main-color:#e50914;
+            --text-color:#ffffff;
+            --gray-color:#b3b3b3;
+            --card-color:#181818;
+        }
+
+        body{
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width: 230px;
+            height: 100vh;
+            background-color: black;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            padding: 2rem;
+        }
+
+        .logo{
+            color: var(--main-color);
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            display:flex;
+            justify-content: flex-start;
+        }
+
+        .navbar{
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .navbar a{
+            color: white;
+            font-size: 1.1rem;
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover{
+            color: var(--main-color);
+            padding-left: 10px;
+        }
+
+        /* MAIN */
+
+        .main{
+            margin-left: 230px;
+            width: 100%;
+        }
+
+        /* HERO */
+
+        .hero{
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 5%;
+
+            background-size: cover;
+            background-position: center;
+
+            animation: changeBg 12s infinite;
+        }
+
+        /* BACKGROUND ANIMATION */
+
+        @keyframes changeBg{
+
+            0%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("https://external-preview.redd.it/all-spoilers-a-collection-of-game-of-thrones-wallpapers-v0-c9WaCkTDMTtuxtG-NGDcFaYdGavd0PedaeKla76HKPE.jpg?width=1080&crop=smart&auto=webp&s=3b7c0932273168c7281045dfcf1bfe96015cee28");
+
+                background-size: cover;
+                background-position: center;
+            }
+
+            50%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("https://m.media-amazon.com/images/S/pv-target-images/04b53844c44bc3c4fa52415bd34ce29a932a40986d7b9ec6189b2f3bed76e714._UR1920,1080_.jpg");
+
+                background-size: cover;
+                background-position: center;
+            }
+            75%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("https://images4.alphacoders.com/100/thumb-1920-1001038.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+           
+            100%{
+                background:
+                linear-gradient(rgba(0,0,0,0.6),
+                rgba(0,0,0,0.8)),
+                url("https://i.ytimg.com/vi/GYVLGMmk3po/maxresdefault.jpg");
+
+                background-size: cover;
+                background-position: center;
+            }
+
+        }
+
+        .hero-content{
+            width: 50%;
+        }
+
+        .small-title{
+            color: var(--main-color);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1{
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p{
+            color: var(--gray-color);
+            line-height: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .buttons{
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn{
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .play-btn{
+            background-color: var(--main-color);
+        }
+
+        .info-btn{
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .btn:hover{
+            transform: scale(1.05);
+        }
+
+        /* SERIES SECTION */
+
+        .series{
+            padding: 4rem 5%;
+        }
+
+        .heading{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .series-container{
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .series-card{
+            width: 220px;
+            background-color: var(--card-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .series-card:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(229,9,20,0.7);
+        }
+
+        .series-card img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .series-info{
+            padding: 1rem;
+        }
+
+        .series-info h3{
+            margin-bottom: 0.5rem;
+        }
+
+        .series-info p{
+            color: var(--gray-color);
+        }
+
+        /* FOOTER */
+
+        .footer{
+            background-color: black;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .footer h2{
+            color: var(--main-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer p{
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <a href="#" class="logo">SNEHASQUARE</a>
+
+        <nav class="navbar">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="movies.html">
+                 
+                <i class="fa-solid fa-film"></i>
+                Movies
+            </a>
+
+            <a href="series.html">
+                <i class="fa-solid fa-tv"></i>
+                Series
+            </a>
+
+            <a href="mylist.html">
+                <i class="fa-solid fa-bookmark"></i>
+                My List
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h3 class="small-title">TRENDING SERIES</h3>
+
+                <h1>Sequential MODE</h1>
+
+                <p>
+                    Stream the latest trending web series,
+                    thriller dramas and fantasy adventures.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="" class="btn play-btn">
+                        <i class="fa-solid fa-play"></i>
+                        Play
+                    </a>
+
+                    <a href="" class="btn info-btn">
+                        More Info
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRENDING SERIES -->
+
+        <section class="series">
+
+            <h1 class="heading">Trending Series</h1>
+
+            <div class="series-container">
+
+                <div class="series-card">
+                    <img src="https://wallpapers.com/images/hd/red-and-blue-stranger-things-phone-ifavyvru0tqy4j19.jpg">
+
+                    <div class="series-info">
+                        <h3>Stranger Things</h3>
+                        <p>Sci-Fi / Horror</p>
+                    
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://posterwa.com/cdn/shop/products/WEDNESDAY4.jpg?v=1682618808">
+
+                    <div class="series-info">
+                        <h3>Wednesday</h3>
+                        <p>Mystery</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://honest-reviews.in/wp-content/uploads/2020/07/dark_s3_poster.jpg?w=640">
+
+                    <div class="series-info">
+                        <h3>Dark</h3>
+                        <p>Thriller</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZjkxZWJiNTUtYjQwYS00MTBlLTgwODQtM2FkNWMyMjMwOGZiXkEyXkFqcGc@._V1_.jpg">
+
+                    <div class="series-info">
+                        <h3>Money Heist</h3>
+                        <p>Crime</p>
+                        
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- POPULAR SERIES -->
+
+        <section class="series">
+
+            <h1 class="heading">Popular Series</h1>
+
+            <div class="series-container">
+
+                <div class="series-card">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.vThzimMQ1B8MyFIWOw6J_gHaLH?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                    <div class="series-info">
+                        <h3>Scam1992</h3>
+                        <p>Crime / Drama   </p>
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://wallpapers.com/images/hd/squid-game-iphone-tzhqipo31ze1pvg2.jpg">
+
+                    <div class="series-info">
+                        <h3>Squid Game</h3>
+                        <p>Drama</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.uAfVU1-un-vusg8QFzHRiQHaLE?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                    <div class="series-info">
+                        <h3>Peaky Blinders</h3>
+                        <p>Drama</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://media-cache.cinematerial.com/p/500x/0iqkwfiw/farzi-movie-poster.jpg?v=1676633838">
+                    <div class="series-info">
+                        <h3>Farzi</h3>
+                        <p>Drama</p>
+                    
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TOP ANIMES -->
+
+        <section class="series">
+
+            <h1 class="heading">Top Animes For You</h1>
+
+            <div class="series-container">
+
+                <div class="series-card">
+                    <img src="https://cdna.artstation.com/p/assets/images/images/016/510/892/large/hao-gu-one-piece.jpg?1552428564">
+
+                    <div class="series-info">
+                        <h3>One Piece</h3>
+                        <p>Anime / Fantasy</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.UJKsw3JV3Gk6_KN3MTR_7gHaNK?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                    <div class="series-info">
+                        <h3>solo levelling</h3>
+                        <p>Anime / Fantasy</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://wallpapercave.com/wp/wp8840621.jpg">
+
+                    <div class="series-info">
+                        <h3>naruto</h3>
+                        <p>Anime / Fantasy</p>
+                        
+                    </div>
+                </div>
+
+                <div class="series-card">
+                    <img src="https://wallpapercave.com/wp/wp8936520.jpg">
+                    <div class="series-info">
+                        <h3>Jujutsu Kaisen</h3>
+                        <p>Anime / Action</p>
+                        
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <h2>SNEHASQUARE</h2>
+
+            <p>Unlimited Series & Entertainment</p>
+
+            <p>© 2026 SnehaSquare. All Rights Reserved.</p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
